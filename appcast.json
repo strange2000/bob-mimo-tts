@@ -5,11 +5,6 @@
       "version": "0.1.2",
       "url": "https://github.com/strange2000/bob-mimo-tts/releases/download/v0.1.2/bob-mimo-tts.bobplugin",
       "desc": "Fix: API Key field is masked by Bob's native text input; remove the incorrect note in the option description."
-    },
-    {
-      "version": "0.1.1",
-      "url": "https://github.com/strange2000/bob-mimo-tts/releases/download/v0.1.1/bob-mimo-tts.bobplugin",
-      "desc": "Compatibility: lower minBobVersion to 0.5.0 for Bob 0.10.3; remove APIs introduced after 0.10.3."
     }
   ]
 }
