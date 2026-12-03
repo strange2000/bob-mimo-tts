@@ -1,0 +1,61 @@
+{
+  "identifier": "com.strange.bob.mimo-tts",
+  "version": "0.1.2",
+  "category": "tts",
+  "name": "MiMo TTS",
+  "summary": "小米 MiMo TTS 语音合成（直连 api.xiaomimimo.com，兼容 Bob 0.5.0+）",
+  "author": "strange",
+  "homepage": "https://mimo.mi.com/docs/zh-CN/api/audio/tts-post",
+  "minBobVersion": "0.5.0",
+  "options": [
+    {
+      "identifier": "apiKey",
+      "type": "text",
+      "title": "API Key",
+      "defaultValue": "",
+      "desc": "在 platform.xiaomimimo.com 控制台申请。"
+    },
+    {
+      "identifier": "model",
+      "type": "text",
+      "title": "模型 ID",
+      "defaultValue": "mimo-v2.5-tts",
+      "desc": "默认 mimo-v2.5-tts。若控制台提示改用其它 TTS 模型 ID，直接改这里。"
+    },
+    {
+      "identifier": "voice",
+      "type": "menu",
+      "title": "音色（仅 mimo-v2.5-tts 有效）",
+      "defaultValue": "mimo_default",
+      "desc": "可选：mimo_default / 冰糖 / 茉莉 / 苏打 / 白桦 / Mia / Chloe / Milo / Dean",
+      "menuValues": [
+        { "title": "默认（mimo_default）", "value": "mimo_default" },
+        { "title": "冰糖", "value": "冰糖" },
+        { "title": "茉莉", "value": "茉莉" },
+        { "title": "苏打", "value": "苏打" },
+        { "title": "白桦", "value": "白桦" },
+        { "title": "Mia", "value": "Mia" },
+        { "title": "Chloe", "value": "Chloe" },
+        { "title": "Milo", "value": "Milo" },
+        { "title": "Dean", "value": "Dean" }
+      ]
+    },
+    {
+      "identifier": "style",
+      "type": "text",
+      "title": "风格指令（可选）",
+      "defaultValue": "自然、清晰的朗读语气",
+      "desc": "例如：温柔、慢速；或东北话、粤语。留空则由模型从文本自动判断语气。"
+    },
+    {
+      "identifier": "format",
+      "type": "menu",
+      "title": "音频格式",
+      "defaultValue": "mp3",
+      "menuValues": [
+        { "title": "mp3", "value": "mp3" },
+        { "title": "wav", "value": "wav" }
+      ]
+    }
+  ]
+}

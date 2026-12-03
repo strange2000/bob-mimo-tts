@@ -1,0 +1,32 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate plugin metadata
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path('.')
+          info = json.loads((root/'plugin'/'info.json').read_text(encoding='utf-8'))
+          required = ['identifier', 'version', 'category', 'name']
+          missing = [k for k in required if k not in info]
+          if missing:
+              print('missing keys:', ', '.join(missing)); sys.exit(1)
+          if info['category'] != 'tts':
+              print('category must be tts'); sys.exit(1)
+          main = (root/'plugin'/'main.js').read_text(encoding='utf-8')
+          for token in ['function tts(', 'function supportLanguages(', '$http.request']:
+              if token not in main:
+                  print('main.js missing:', token); sys.exit(1)
+          zipfile_ok = (root/'releases'/'bob-mimo-tts.bobplugin').is_file()
+          print('plugin identifier:', info['identifier'])
+          print('plugin version:', info['version'])
+          print('release package present:', zipfile_ok)
+          PY
