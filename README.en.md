@@ -16,7 +16,7 @@
   <img alt="Bob 0.5.0 or newer" src="https://img.shields.io/badge/Bob-%E2%89%A50.5.0-2f81f7?style=flat-square">
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-2f81f7?style=flat-square">
   <img alt="platform macOS" src="https://img.shields.io/badge/platform-macOS-8b9498?style=flat-square">
-  <img alt="version 0.1.2" src="https://img.shields.io/badge/version-0.1.2-d29922?style=flat-square">
+  <img alt="version 0.1.3" src="https://img.shields.io/badge/version-0.1.3-d29922?style=flat-square">
 </p>
 
 **A Bob plugin that brings Xiaomi MiMo TTS into Bob's speech synthesis: put in your API Key, then read any text aloud from Bob.**
@@ -110,6 +110,8 @@ There are no third-party libraries, no network calls outside `fetch`, and no loc
 ---
 
 ## 🧭 Troubleshooting
+
+- On Bob < 1.8.0 the API Key field is not masked (the `secure` field requires Bob 1.8.0+); functionality is unaffected. Upgrade Bob if you mind.
 
 ### 🩺 Symptom: "This plugin requires Bob 1.8.0 or newer" on install
 
