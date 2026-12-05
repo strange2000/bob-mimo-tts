@@ -4,7 +4,7 @@
     {
       "version": "0.1.3",
       "url": "https://github.com/strange2000/bob-mimo-tts/releases/download/v0.1.3/bob-mimo-tts.bobplugin",
-      "sha256": "ad9c22bf0878f8a7cb850d43533d4a90417312287dd8e932939a499310fd5591",
+      "sha256": "c2544ce05d1ccacd41eff17edce1a4d41f89adeb0e5ffa7ef3b1fc5e6bdd7b66",
       "timestamp": 1796440946215,
       "desc": "修复应用内自动更新（补 appcast）；model 纯空格回退默认模型"
     },
