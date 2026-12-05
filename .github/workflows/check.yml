@@ -25,8 +25,26 @@ jobs:
           for token in ['function tts(', 'function supportLanguages(', '$http.request']:
               if token not in main:
                   print('main.js missing:', token); sys.exit(1)
-          zipfile_ok = (root/'releases'/'bob-mimo-tts.bobplugin').is_file()
+          import hashlib, zipfile
+          pkg = root/'releases'/'bob-mimo-tts.bobplugin'
+          if not pkg.is_file():
+              print('release package missing'); sys.exit(1)
+          with zipfile.ZipFile(pkg) as z:
+              if set(z.namelist()) != {'info.json', 'main.js'}:
+                  print('package entries mismatch:', sorted(z.namelist())); sys.exit(1)
+              for name in ('info.json', 'main.js'):
+                  if z.read(name) != (root/'plugin'/name).read_bytes():
+                      print('package content differs from source:', name); sys.exit(1)
+          pkg_sha = hashlib.sha256(pkg.read_bytes()).hexdigest()
+          appcast = json.loads((root/'appcast.json').read_text(encoding='utf-8'))
+          entry = next((v for v in appcast['versions'] if v['version'] == info['version']), None)
+          if entry is None:
+              print('appcast missing version', info['version']); sys.exit(1)
+          if entry['sha256'] != pkg_sha:
+              print('appcast sha256 mismatch:', entry['sha256'], '!=', pkg_sha); sys.exit(1)
           print('plugin identifier:', info['identifier'])
           print('plugin version:', info['version'])
-          print('release package present:', zipfile_ok)
+          print('release package present:', True)
+          print('package sha256:', pkg_sha)
+          print('appcast entry verified')
           PY
