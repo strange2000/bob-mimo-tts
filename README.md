@@ -16,7 +16,7 @@
   <img alt="Bob 0.5.0 or newer" src="https://img.shields.io/badge/Bob-%E2%89%A50.5.0-2f81f7?style=flat-square">
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-2f81f7?style=flat-square">
   <img alt="platform macOS" src="https://img.shields.io/badge/platform-macOS-8b9498?style=flat-square">
-  <img alt="version 0.1.2" src="https://img.shields.io/badge/version-0.1.2-d29922?style=flat-square">
+  <img alt="version 0.1.3" src="https://img.shields.io/badge/version-0.1.3-d29922?style=flat-square">
 </p>
 
 **一个 Bob 插件，把小米 MiMo TTS 接进 Bob 的语音合成：填上 API Key，直接在 Bob 里朗读任意文本。**
@@ -110,6 +110,8 @@ Bob 里正常触发语音合成即可（查询文本 → TTS）。插件会把�
 ---
 
 ## 🧭 排障
+
+- Bob < 1.8.0 时 API Key 输入框不打码（`secure` 字段 1.8.0 才支持），功能不受影响；介意的话升级 Bob。
 
 ### 🩺 症状：安装时提示「该插件要求的最低 Bob 版本为 1.8.0」
 

@@ -29,8 +29,8 @@ function tts(query, completion) {
     return;
   }
 
-  var model = $option.model ? String($option.model).trim() : 'mimo-v2.5-tts';
-  var voice = $option.voice ? String($option.voice).trim() : 'mimo_default';
+  var model = ($option.model && String($option.model).trim()) || 'mimo-v2.5-tts';
+  var voice = ($option.voice && String($option.voice).trim()) || 'mimo_default';
   var format = $option.format ? String($option.format).trim() : 'mp3';
   if (format !== 'mp3' && format !== 'wav') format = 'mp3';
 
