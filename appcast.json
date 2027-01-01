@@ -4,7 +4,7 @@
                      {
                          "version":  "0.1.4",
                          "url":  "https://github.com/strange2000/bob-mimo-tts/releases/download/v0.1.4/bob-mimo-tts.bobplugin",
-                         "sha256":  "f17bbd160b81438f01be0a479196c0a1e963144251be391f58364e44927ca28e",
+                         "sha256":  "85b98b319a0d65e872c1ca5680040bfd2b69c600f74a04b192dd72b86e5fd484",
                          "timestamp":  1798809679829,
                          "desc":  "新增服务源一键切换（小米 MiMo 官方云端 / 本地离线兼容服务如 Koe TTS Panel / 自定义地址）；本地模式免 Key、保留原 API Key 且自动适配 WAV"
                      },
