@@ -1,20 +1,39 @@
 {
   "identifier": "com.strange.bob.mimo-tts",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "category": "tts",
   "name": "MiMo TTS",
-  "summary": "小米 MiMo TTS 语音合成（直连 api.xiaomimimo.com，兼容 Bob 0.5.0+）",
+  "summary": "小米 MiMo TTS 语音合成（支持官方云端与本地兼容服务如 Koe TTS Panel 一键切换，兼容 Bob 0.5.0+）",
   "author": "strange",
   "homepage": "https://mimo.mi.com/docs/zh-CN/api/audio/tts-post",
   "minBobVersion": "0.5.0",
   "appcast": "https://raw.githubusercontent.com/strange2000/bob-mimo-tts/main/appcast.json",
   "options": [
     {
+      "identifier": "provider",
+      "type": "menu",
+      "title": "服务源",
+      "defaultValue": "mimo",
+      "desc": "可在小米官方云端与本地离线兼容服务（如 Koe TTS Panel）之间一键切换，原 API Key 保留不动。",
+      "menuValues": [
+        { "title": "小米 MiMo 官方云端（默认）", "value": "mimo" },
+        { "title": "本地离线兼容服务（如 Koe TTS Panel，免 Key）", "value": "local" },
+        { "title": "自定义接口地址（使用下方地址）", "value": "custom" }
+      ]
+    },
+    {
       "identifier": "apiKey",
       "type": "text",
       "title": "API Key",
       "defaultValue": "",
-      "desc": "在 platform.xiaomimimo.com 控制台申请。"
+      "desc": "在 platform.xiaomimimo.com 控制台申请；服务源选「本地离线」时可留空或保留原 Key。"
+    },
+    {
+      "identifier": "endpoint",
+      "type": "text",
+      "title": "本地 / 自定义接口地址（可选）",
+      "defaultValue": "",
+      "desc": "服务源选「本地离线」时留空默认 http://127.0.0.1:18765；支持只填基础地址，自动补全 /v1/chat/completions。"
     },
     {
       "identifier": "model",

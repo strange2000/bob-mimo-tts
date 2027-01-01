@@ -16,7 +16,7 @@
   <img alt="Bob 0.5.0 or newer" src="https://img.shields.io/badge/Bob-%E2%89%A50.5.0-2f81f7?style=flat-square">
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-2f81f7?style=flat-square">
   <img alt="platform macOS" src="https://img.shields.io/badge/platform-macOS-8b9498?style=flat-square">
-  <img alt="version 0.1.3" src="https://img.shields.io/badge/version-0.1.3-d29922?style=flat-square">
+  <img alt="version 0.1.4" src="https://img.shields.io/badge/version-0.1.4-d29922?style=flat-square">
 </p>
 
 **一个 Bob 插件，把小米 MiMo TTS 接进 Bob 的语音合成：填上 API Key，直接在 Bob 里朗读任意文本。**
@@ -65,11 +65,13 @@
 
 | 选项 | 填什么 |
 |---|---|
-| API Key | 第 1 步申请到的 Key。输入框是密文，右侧眼睛图标可切换显示 |
+| 服务源 | 默认 **小米 MiMo 官方云端**；可一键切为 **本地离线兼容服务（如 [Koe TTS Panel](https://github.com/strange2000/koe-tts-panel)，免 Key）** 或 **自定义接口地址**，切换时不清空你的 MiMo API Key（也可在 Bob 中添加两个本插件实例分别跑云端与本地） |
+| API Key | 第 1 步申请到的 Key（本地模式可留空或保留原 Key）。输入框是密文，右侧眼睛图标可切换显示 |
+| 本地 / 自定义接口地址 | 可选。服务源选「本地离线」时留空默认 `http://127.0.0.1:18765`（自动补全 `/v1/chat/completions`） |
 | 模型 ID | 默认 `mimo-v2.5-tts`。若控制台提示改用其它 TTS 模型 ID，直接改这里 |
 | 音色 | 默认 `mimo_default`；可选 冰糖 / 茉莉 / 苏打 / 白桦 / Mia / Chloe / Milo / Dean |
 | 风格指令 | 可选。如「温柔、慢速」「东北话」「粤语」；留空则由模型从文本自动判断语气 |
-| 音频格式 | `mp3`（默认）或 `wav` |
+| 音频格式 | `mp3`（默认）或 `wav`（本地兼容服务模式下自动切 `wav`） |
 
 ### 4. 朗读
 

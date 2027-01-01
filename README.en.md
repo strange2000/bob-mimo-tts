@@ -16,7 +16,7 @@
   <img alt="Bob 0.5.0 or newer" src="https://img.shields.io/badge/Bob-%E2%89%A50.5.0-2f81f7?style=flat-square">
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-2f81f7?style=flat-square">
   <img alt="platform macOS" src="https://img.shields.io/badge/platform-macOS-8b9498?style=flat-square">
-  <img alt="version 0.1.3" src="https://img.shields.io/badge/version-0.1.3-d29922?style=flat-square">
+  <img alt="version 0.1.4" src="https://img.shields.io/badge/version-0.1.4-d29922?style=flat-square">
 </p>
 
 **A Bob plugin that brings Xiaomi MiMo TTS into Bob's speech synthesis: put in your API Key, then read any text aloud from Bob.**
@@ -65,11 +65,13 @@ In Bob → Settings → Plugins → MiMo TTS, fill in:
 
 | Option | What to enter |
 |---|---|
-| API Key | The key from step 1. The field is masked; the eye icon toggles visibility |
+| Provider (`provider`) | Default **Xiaomi MiMo Cloud**; switch in one click to **Local Compatible Server** (e.g. [Koe TTS Panel](https://github.com/strange2000/koe-tts-panel), no key needed) or **Custom Endpoint** while preserving your MiMo API Key (or add two Bob service instances of this plugin for simultaneous cloud + local) |
+| API Key | The key from step 1 (optional in local mode). The field is masked; the eye icon toggles visibility |
+| Local / Custom Endpoint | Optional. Defaults to `http://127.0.0.1:18765` in local mode (auto-appends `/v1/chat/completions`) |
 | Model ID | Default `mimo-v2.5-tts`. If the console tells you to use another TTS model ID, change it here |
 | Voice | Default `mimo_default`; also 冰糖 / 茉莉 / 苏打 / 白桦 / Mia / Chloe / Milo / Dean |
 | Style instruction | Optional. E.g. "gentle, slow" or dialect names; leave blank to let the model infer the tone |
-| Audio format | `mp3` (default) or `wav` |
+| Audio format | `mp3` (default) or `wav` (automatically uses `wav` in local mode) |
 
 ### 4. Speak
 

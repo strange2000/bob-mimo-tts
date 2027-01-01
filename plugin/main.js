@@ -1,3 +1,6 @@
+var DEFAULT_MIMO_ENDPOINT = 'https://api.xiaomimimo.com/v1/chat/completions';
+var DEFAULT_LOCAL_ENDPOINT = 'http://127.0.0.1:18765/v1/chat/completions';
+
 function serviceError(type, message, addition) {
   return {
     type: type || 'unknown',
@@ -13,6 +16,49 @@ function supportLanguages() {
   ];
 }
 
+function isLocalHostUrl(url) {
+  var m = String(url || '').match(/^https?:\/\/([^\/:?#]+)/i);
+  var host = m ? m[1].toLowerCase() : '';
+  return host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+}
+
+function appendChatCompletionsPath(url) {
+  var trimmed = String(url || '').replace(/\/+$/, '');
+  if (/\/v1\/chat\/completions$/i.test(trimmed)) return trimmed;
+  if (/\/v1$/i.test(trimmed)) return trimmed + '/chat/completions';
+  var m = trimmed.match(/^(https?:\/\/[^\/]+)(\/.*)?$/i);
+  if (m && (!m[2] || m[2] === '/')) {
+    return m[1] + '/v1/chat/completions';
+  }
+  return trimmed;
+}
+
+function normalizeEndpoint(raw, defaultEndpoint) {
+  var endpoint = raw ? String(raw).trim() : '';
+  if (!endpoint) return defaultEndpoint;
+  var m = endpoint.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):\/\/(.*)$/);
+  var resolved;
+  if (!m) {
+    var bareHost = endpoint.split(/[\/:?#]/)[0].toLowerCase();
+    var scheme = (bareHost === 'localhost' || bareHost === '127.0.0.1') ? 'http' : 'https';
+    resolved = scheme + '://' + endpoint;
+  } else {
+    var proto = m[1].toLowerCase();
+    var rest = m[2];
+    if (proto === 'https') {
+      resolved = 'https://' + rest;
+    } else if (proto === 'http') {
+      var host = rest.split(/[\/:?#]/)[0].toLowerCase();
+      resolved = (host === 'localhost' || host === '127.0.0.1')
+        ? 'http://' + rest
+        : 'https://' + rest;
+    } else {
+      resolved = 'https://' + rest;
+    }
+  }
+  return appendChatCompletionsPath(resolved);
+}
+
 // 说明：不实现 pluginTimeoutInterval()，该 API 需要 Bob 1.6.0+。
 // Bob 0.10.3 使用默认 60 秒超时，因此下方 $http.request 的 timeout 设为 55 秒（单位：秒）。
 
@@ -23,8 +69,21 @@ function tts(query, completion) {
     return;
   }
 
+  var mode = ($option.provider && String($option.provider).trim().toLowerCase()) || 'mimo';
+  var rawEndpoint = $option.endpoint ? String($option.endpoint).trim() : '';
+  var url;
+  if (mode === 'local') {
+    var useRaw = (rawEndpoint && !/api\.xiaomimimo\.com/i.test(rawEndpoint)) ? rawEndpoint : '';
+    url = normalizeEndpoint(useRaw, DEFAULT_LOCAL_ENDPOINT);
+  } else if (mode === 'custom') {
+    url = normalizeEndpoint(rawEndpoint, DEFAULT_MIMO_ENDPOINT);
+  } else {
+    url = DEFAULT_MIMO_ENDPOINT;
+  }
+
+  var isLocal = isLocalHostUrl(url);
   var apiKey = $option.apiKey ? String($option.apiKey).trim() : '';
-  if (!apiKey) {
+  if (!apiKey && !isLocal) {
     completion({ error: serviceError('secretKey', '请先在插件设置中填写 MiMo API Key') });
     return;
   }
@@ -33,6 +92,8 @@ function tts(query, completion) {
   var voice = ($option.voice && String($option.voice).trim()) || 'mimo_default';
   var format = $option.format ? String($option.format).trim() : 'mp3';
   if (format !== 'mp3' && format !== 'wav') format = 'mp3';
+  // 本地兼容服务（如 Koe TTS Panel）默认输出 WAV，切到本地模式时免去手动改格式
+  if (isLocal && format === 'mp3') format = 'wav';
 
   var style = $option.style ? String($option.style).trim() : '';
   var messages = [];
@@ -51,6 +112,13 @@ function tts(query, completion) {
     stream: false
   };
 
+  var headers = {
+    'Content-Type': 'application/json'
+  };
+  if (apiKey) {
+    headers['api-key'] = apiKey;
+  }
+
   function netErrorText(err) {
     if (!err) return '未知网络错误';
     // Bob 1.8.0+ 结构：message / debugMessage；0.10.3 及更早：localizedDescription / localizedFailureReason
@@ -60,18 +128,16 @@ function tts(query, completion) {
 
   $http.request({
     method: 'POST',
-    url: 'https://api.xiaomimimo.com/v1/chat/completions',
-    header: {
-      'api-key': apiKey,
-      'Content-Type': 'application/json'
-    },
+    url: url,
+    header: headers,
     body: requestBody,
     timeout: 55,
     handler: function (resp) {
       try {
         if (resp && resp.error) {
+          var hint = isLocal ? '（请确认本地兼容服务如 Koe TTS Panel 已启动）' : '';
           completion({
-            error: serviceError('network', '请求 MiMo TTS 失败：' + netErrorText(resp.error), {
+            error: serviceError('network', '请求 MiMo TTS 失败' + hint + '：' + netErrorText(resp.error), {
               rawData: resp.rawData
             })
           });
