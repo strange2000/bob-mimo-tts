@@ -92,8 +92,6 @@ function tts(query, completion) {
   var voice = ($option.voice && String($option.voice).trim()) || 'mimo_default';
   var format = $option.format ? String($option.format).trim() : 'mp3';
   if (format !== 'mp3' && format !== 'wav') format = 'mp3';
-  // 本地兼容服务（如 Koe TTS Panel）默认输出 WAV，切到本地模式时免去手动改格式
-  if (isLocal && format === 'mp3') format = 'wav';
 
   var style = $option.style ? String($option.style).trim() : '';
   var messages = [];
@@ -173,6 +171,30 @@ function tts(query, completion) {
         if (!base64 || typeof base64 !== 'string') {
           completion({
             error: serviceError('api', 'MiMo TTS 返回数据中没有音频 base64', {
+              rawData: resp && resp.rawData
+            })
+          });
+          return;
+        }
+
+        base64 = base64.replace(/^data:audio\/[^;]+;base64,/i, '').replace(/\s+/g, '');
+        if (!base64) {
+          completion({
+            error: serviceError('api', 'MiMo TTS 返回的音频 base64 为空', {
+              rawData: resp && resp.rawData
+            })
+          });
+          return;
+        }
+
+        // Bob（如 0.10.x）播放 base64 音频按 MP3 解码，若请求 mp3 但旧版服务端仍返回 WAV（RIFF 头），提前给出明确提示
+        var returnedFmt = audio && audio.format ? String(audio.format).trim().toLowerCase() : '';
+        if (format === 'mp3' && (returnedFmt === 'wav' || base64.indexOf('UklGR') === 0)) {
+          var upgradeHint = isLocal
+            ? '；请将 Koe TTS Panel 升级至 v0.2.0+（已内置纯 Rust MP3 编码）'
+            : '';
+          completion({
+            error: serviceError('api', '服务端返回了 WAV 而非 MP3，Bob 可能无法播放' + upgradeHint, {
               rawData: resp && resp.rawData
             })
           });

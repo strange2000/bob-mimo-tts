@@ -1,6 +1,6 @@
 {
   "identifier": "com.strange.bob.mimo-tts",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "category": "tts",
   "name": "MiMo TTS",
   "summary": "小米 MiMo TTS 语音合成（支持官方云端与本地兼容服务如 Koe TTS Panel 一键切换，兼容 Bob 0.5.0+）",
@@ -72,6 +72,7 @@
       "type": "menu",
       "title": "音频格式",
       "defaultValue": "mp3",
+      "desc": "推荐 mp3（Bob 播放 base64 音频默认按 mp3 解码；本地 Koe TTS Panel v0.2.0+ 已原生支持纯 Rust MP3 输出）。",
       "menuValues": [
         { "title": "mp3", "value": "mp3" },
         { "title": "wav", "value": "wav" }

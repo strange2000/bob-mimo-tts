@@ -16,7 +16,7 @@
   <img alt="Bob 0.5.0 or newer" src="https://img.shields.io/badge/Bob-%E2%89%A50.5.0-2f81f7?style=flat-square">
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-2f81f7?style=flat-square">
   <img alt="platform macOS" src="https://img.shields.io/badge/platform-macOS-8b9498?style=flat-square">
-  <img alt="version 0.1.4" src="https://img.shields.io/badge/version-0.1.4-d29922?style=flat-square">
+  <img alt="version 0.1.5" src="https://img.shields.io/badge/version-0.1.5-d29922?style=flat-square">
 </p>
 
 **一个 Bob 插件，把小米 MiMo TTS 接进 Bob 的语音合成：填上 API Key，直接在 Bob 里朗读任意文本。**
@@ -71,7 +71,7 @@
 | 模型 ID | 默认 `mimo-v2.5-tts`。若控制台提示改用其它 TTS 模型 ID，直接改这里 |
 | 音色 | 默认 `mimo_default`；可选 冰糖 / 茉莉 / 苏打 / 白桦 / Mia / Chloe / Milo / Dean |
 | 风格指令 | 可选。如「温柔、慢速」「东北话」「粤语」；留空则由模型从文本自动判断语气 |
-| 音频格式 | `mp3`（默认）或 `wav`（本地兼容服务模式下自动切 `wav`） |
+| 音频格式 | 推荐 `mp3`（默认；Bob 播放 base64 音频按 mp3 解码，本地 Koe TTS Panel v0.2.0+ 已原生支持 MP3 输出）；也提供 `wav` |
 
 ### 4. 朗读
 

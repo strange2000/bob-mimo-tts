@@ -2,6 +2,13 @@
     "identifier":  "com.strange.bob.mimo-tts",
     "versions":  [
                      {
+                         "version":  "0.1.5",
+                         "url":  "https://github.com/strange2000/bob-mimo-tts/releases/download/v0.1.5/bob-mimo-tts.bobplugin",
+                         "sha256":  "2a86827c61b454455767b831de55d3af5737de9ae35741fdef13ea3e5795db87",
+                         "timestamp":  1798883128000,
+                         "desc":  "修复本地模式（Koe TTS Panel）因强制切 WAV 导致 Bob 报「播放音频失败」的问题：改为默认请求 MP3（需 Koe TTS Panel v0.2.0+），并清理 base64 前缀与旧版 WAV 报错提示"
+                     },
+                     {
                          "version":  "0.1.4",
                          "url":  "https://github.com/strange2000/bob-mimo-tts/releases/download/v0.1.4/bob-mimo-tts.bobplugin",
                          "sha256":  "85b98b319a0d65e872c1ca5680040bfd2b69c600f74a04b192dd72b86e5fd484",

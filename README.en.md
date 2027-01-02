@@ -16,7 +16,7 @@
   <img alt="Bob 0.5.0 or newer" src="https://img.shields.io/badge/Bob-%E2%89%A50.5.0-2f81f7?style=flat-square">
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-2f81f7?style=flat-square">
   <img alt="platform macOS" src="https://img.shields.io/badge/platform-macOS-8b9498?style=flat-square">
-  <img alt="version 0.1.4" src="https://img.shields.io/badge/version-0.1.4-d29922?style=flat-square">
+  <img alt="version 0.1.5" src="https://img.shields.io/badge/version-0.1.5-d29922?style=flat-square">
 </p>
 
 **A Bob plugin that brings Xiaomi MiMo TTS into Bob's speech synthesis: put in your API Key, then read any text aloud from Bob.**
@@ -71,7 +71,7 @@ In Bob → Settings → Plugins → MiMo TTS, fill in:
 | Model ID | Default `mimo-v2.5-tts`. If the console tells you to use another TTS model ID, change it here |
 | Voice | Default `mimo_default`; also 冰糖 / 茉莉 / 苏打 / 白桦 / Mia / Chloe / Milo / Dean |
 | Style instruction | Optional. E.g. "gentle, slow" or dialect names; leave blank to let the model infer the tone |
-| Audio format | `mp3` (default) or `wav` (automatically uses `wav` in local mode) |
+| Audio format | `mp3` (recommended default — Bob decodes base64 audio as MP3, and Koe TTS Panel v0.2.0+ natively encodes pure-Rust MP3) or `wav` |
 
 ### 4. Speak
 
