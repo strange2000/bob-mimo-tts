@@ -116,6 +116,11 @@ function tts(query, completion) {
   if (apiKey) {
     headers['api-key'] = apiKey;
   }
+  var queryLang = query && query.lang ? String(query.lang).trim() : '';
+  if (isLocal && queryLang && queryLang.toLowerCase() !== 'auto') {
+    headers['X-Koe-Lang'] = queryLang;
+    requestBody.language = queryLang;
+  }
 
   function netErrorText(err) {
     if (!err) return '未知网络错误';
